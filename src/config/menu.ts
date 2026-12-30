@@ -41,7 +41,7 @@ export const menuApproved = process.env.MENU_APPROVED === "true";
 export function getMenu(lang: Language) {
   return categories.map((category, index) => ({
     id: "carta-" + (index + 1),
-    title: lang === "gl" ? category.titleGl : category.titleEs,
+    title: (lang === "gl" ? category.titleGl : category.titleEs).normalize("NFC"),
     drinks: category.cocktails.filter(drink => drink.available).map(drink => ({
       name: lang === "gl" ? drink.nameGl?.trim() || drink.name : drink.name,
       price: new Intl.NumberFormat(lang === "gl" ? "gl-ES" : "es-ES", {

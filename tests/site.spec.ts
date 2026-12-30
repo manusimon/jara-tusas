@@ -109,3 +109,33 @@ test("cambio de idioma y precio compartido", async ({ page }) => {
   await page.getByRole("link", { name: "Castellano" }).click();
   await expect(page).toHaveURL("/");
 });
+
+test("la fuente de los encabezados cubre nuevas categorias", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.locator(".section h2").first();
+  const session = await page.context().newCDPSession(page);
+  await session.send("DOM.enable");
+  await session.send("CSS.enable");
+  const { root } = await session.send("DOM.getDocument");
+  const { nodeId } = await session.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: ".section h2",
+  });
+
+  for (const title of [
+    "Refrescos, Zumos y Caf\u00e9",
+    "Vi\u00f1os, Auga e Infusi\u00f3ns",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "abcdefghijklmnopqrstuvwxyz",
+    "\u00c1\u00c9\u00cd\u00d3\u00da\u00dc\u00d1 \u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1 0123456789",
+    "2 x 1 - Caf\u00e9 & T\u00e9 / 5 \u20ac",
+  ]) {
+    await heading.evaluate((element, value) => { element.textContent = value; }, title);
+    await page.evaluate(async () => { await document.fonts.ready; });
+    const { fonts } = await session.send("CSS.getPlatformFontsForNode", { nodeId });
+    expect(fonts, title).toHaveLength(1);
+    expect(fonts[0]?.isCustomFont, title).toBe(true);
+    expect(fonts[0]?.familyName, title).toBe("Curro Rotulo");
+  }
+  await session.detach();
+});

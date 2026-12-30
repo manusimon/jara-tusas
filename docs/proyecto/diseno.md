@@ -82,3 +82,5 @@ Curro Rótulo es una fuente local de titulares dibujada para las dos versiones a
 El rótulo se inspira en la foto jara-rotulo.jpg. Se sustituyen las cuerdas por un brazo de forja dibujado con dos enganches cortos, se oscurece la madera y se deja la dirección en el pie de carta.
 La versión actual utiliza el triskel dibujado en Triskel.astro con tres volutas completas y punto central. Sustituye la máscara fotográfica parcial anterior. ClubSign.astro representa el neón a partir de la segunda referencia de Simón con músico, letras en arco y base grabada. Ambos son interpretaciones vectoriales, no archivos oficiales.
 La carta usa papel con grano, cinta como la de las fotos, triskel en tinta y secciones centradas en Curro. Los precios se conectan mediante puntos al nombre. Las categorías quedan visibles al desplazar la página.
+
+Curro Rótulo cubre ahora el alfabeto completo, mayúsculas, minúsculas, acentos de castellano y gallego, cifras y signos habituales. Los títulos nuevos del CMS no dependen de las letras presentes en la carta inicial. Se mantienen los glifos originales y se prueba la fuente real utilizada por Chromium.

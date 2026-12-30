@@ -19,6 +19,7 @@ const { lang = siteConfig.language, ...seo } = Astro.props;
 <html lang={lang}>
   <head>
     <SeoHead {...seo} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">{lang === "gl" ? "Saltar ao contido" : "Saltar al contenido"}</a>
