@@ -62,20 +62,6 @@
           "available": true
         }
       ]
-    },
-    {
-      "titleEs": "Refrescos",
-      "titleGl": "Refrescos",
-      "cocktails": [
-        {
-          "name": "Cocacola",
-          "nameGl": "Cocacoliña",
-          "price": 2.5,
-          "ingredientsEs": "Cococolo",
-          "ingredientsGl": "Cococolo",
-          "available": true
-        }
-      ]
     }
   ]
 }
