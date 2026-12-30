@@ -4,24 +4,63 @@
       "titleEs": "Clásicos",
       "titleGl": "Clásicos",
       "cocktails": [
-        {"name": "Negroni", "price": 8, "ingredientsEs": "Ginebra, vermut rojo y Campari.", "ingredientsGl": "Xenebra, vermú vermello e Campari.", "available": true},
-        {"name": "Margarita", "price": 7.5, "ingredientsEs": "Tequila, triple seco y lima.", "ingredientsGl": "Tequila, triplo seco e lima.", "available": true},
-        {"name": "Espresso Martini", "price": 8.5, "ingredientsEs": "Vodka, licor de café y espresso.", "ingredientsGl": "Vodka, licor de café e espresso.", "available": true},
-        {"name": "Moscow Mule", "price": 7.5, "ingredientsEs": "Vodka, ginger beer y lima.", "ingredientsGl": "Vodka, ginger beer e lima.", "available": true}
+        {
+          "name": "Negroni",
+          "price": 8,
+          "ingredientsEs": "Ginebra, vermut rojo y Campari.",
+          "ingredientsGl": "Xenebra, vermú vermello e Campari.",
+          "allergensEs": "Trazas de frutos secos",
+          "allergensGl": "Trazas de froitos secos",
+          "available": true
+        },
+        {
+          "name": "Margarita",
+          "price": 7.5,
+          "ingredientsEs": "Tequila, triple seco y lima.",
+          "ingredientsGl": "Tequila, triplo seco e lima.",
+          "available": true
+        },
+        {
+          "name": "Espresso Martini",
+          "price": 8.5,
+          "ingredientsEs": "Vodka, licor de café y espresso.",
+          "ingredientsGl": "Vodka, licor de café e espresso.",
+          "available": true
+        },
+        {
+          "name": "Moscow Mule",
+          "price": 7.5,
+          "ingredientsEs": "Vodka, ginger beer y lima.",
+          "ingredientsGl": "Vodka, ginger beer e lima.",
+          "available": true
+        }
       ]
     },
     {
       "titleEs": "De autor",
       "titleGl": "De autor",
       "cocktails": [
-        {"name": "Cóctel de la casa", "nameGl": "Cóctel da casa", "price": 9, "ingredientsEs": "Ejemplo de espacio para una creación propia del bar.", "ingredientsGl": "Exemplo de espazo para unha creación propia do bar.", "available": true}
+        {
+          "name": "Cóctel de la casa",
+          "nameGl": "Cóctel da casa",
+          "price": 9,
+          "ingredientsEs": "Ejemplo de espacio para una creación propia del bar.",
+          "ingredientsGl": "Exemplo de espazo para unha creación propia do bar.",
+          "available": true
+        }
       ]
     },
     {
       "titleEs": "Sin alcohol",
       "titleGl": "Sen alcohol",
       "cocktails": [
-        {"name": "Virgin Mojito", "price": 5.5, "ingredientsEs": "Lima, hierbabuena, azúcar y soda.", "ingredientsGl": "Lima, menta, azucre e soda.", "available": true}
+        {
+          "name": "Virgin Mojito",
+          "price": 5.5,
+          "ingredientsEs": "Lima, hierbabuena, azúcar y soda.",
+          "ingredientsGl": "Lima, menta, azucre e soda.",
+          "available": true
+        }
       ]
     }
   ]
