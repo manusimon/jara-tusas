@@ -1,0 +1,23 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+@theme {
+  --color-surface: #f1e3cc;
+  --color-ink: #27211c;
+  --color-muted: #62554b;
+  --color-line: #cdbea9;
+  --color-accent: #34483b;
+  --color-accent-strong: #26392d;
+  --color-coal: #28190f;
+  --color-copper: #eac18a;
+  --font-sans: system-ui, sans-serif;
+}
+@layer base {
+  body { @apply min-h-screen bg-surface font-sans text-ink; }
+  body:has(.menu-layout) { background: #59351e; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-5xl px-5 sm:px-8; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2; }
+}

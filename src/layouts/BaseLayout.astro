@@ -1,0 +1,31 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import { siteConfig } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  noindex?: boolean;
+  lang?: string;
+  bilingual?: boolean;
+}
+
+const { lang = siteConfig.language, ...seo } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <SeoHead {...seo} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{lang === "gl" ? "Saltar ao contido" : "Saltar al contenido"}</a>
+    <slot name="header" />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
+---
+<BaseLayout title={`Página no encontrada | ${siteConfig.name}`} description="No hemos encontrado esta página." noindex>
+  <div class="shell py-16">
+    <h1 class="text-4xl font-semibold">Página no encontrada</h1>
+    <p class="mt-4 text-muted">Comprueba la dirección o vuelve al inicio.</p>
+    <a href="/" class="mt-8 inline-flex min-h-11 items-center rounded-md bg-accent px-4 py-2 text-white hover:bg-accent-strong">
+      Volver al inicio
+    </a>
+  </div>
+</BaseLayout>

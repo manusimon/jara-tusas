@@ -1,0 +1,57 @@
+content:
+  - name: cocktail_menu
+    label: Carta de cócteles
+    type: file
+    path: src/data/cocktails.json
+    format: json
+    fields:
+      - name: categories
+        label: Secciones de la carta
+        type: object
+        list: true
+        fields:
+          - name: titleEs
+            label: Nombre (castellano)
+            type: string
+            required: true
+          - name: titleGl
+            label: Nome (galego)
+            type: string
+            required: true
+          - name: cocktails
+            label: Cócteles
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Nombre del cóctel
+                type: string
+                required: true
+              - name: nameGl
+                label: Nome en galego (opcional)
+                type: string
+              - name: price
+                label: Precio (€)
+                type: number
+                required: true
+                options:
+                  min: 0
+              - name: ingredientsEs
+                label: Ingredientes (castellano)
+                type: text
+                required: true
+              - name: ingredientsGl
+                label: Ingredientes (galego)
+                type: text
+                required: true
+              - name: allergensEs
+                label: Alérgenos (castellano)
+                type: string
+              - name: allergensGl
+                label: Alérxenos (galego)
+                type: string
+              - name: available
+                label: Mostrar en carta
+                type: boolean
+                required: true
+                default: true

@@ -1,0 +1,37 @@
+---
+import { siteConfig, isIndexable } from "../config/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  noindex?: boolean;
+  bilingual?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, image, noindex = false, bilingual = false } = Astro.props;
+const canIndex = isIndexable(Astro.site) && !noindex;
+const canonical = Astro.site && !noindex ? new URL(path, Astro.site).href : undefined;
+const socialImage = Astro.site && image ? new URL(image, Astro.site).href : undefined;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{!canIndex && <meta name="robots" content="noindex" />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+{socialImage && <meta property="og:image" content={socialImage} />}
+
+{Astro.site && bilingual && !noindex && (
+  <>
+    <link rel="alternate" hreflang="es" href={new URL("/", Astro.site).href} />
+    <link rel="alternate" hreflang="gl" href={new URL("/gl/", Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site).href} />
+  </>
+)}

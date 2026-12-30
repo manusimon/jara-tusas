@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jara-Tusas · Prototipo de carta</title>
+<style>
+:root{color-scheme:light;--coal:#201c19;--paper:#f3e9d7;--ink:#27211c;--muted:#62554b;--copper:#dfa66f;--green:#34483b;--line:#cdbea9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #b45322;outline-offset:4px}h1,h2,h3,p{margin:0}.wrapper{max-width:1536px;margin:auto;display:grid;grid-template-columns:minmax(290px, .75fr) minmax(0,1.25fr);min-height:100vh}.mast{background:var(--coal);color:var(--paper);padding:clamp(28px,5vw,80px);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.mast:before{content:"";position:absolute;inset:14px;border:1px solid #80664c;pointer-events:none}.mast-inner{position:relative;z-index:1}.place{display:flex;align-items:center;gap:12px;letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:650;color:var(--copper)}.place:before{content:"";display:block;width:28px;height:2px;background:var(--copper)}.brand{font:bold clamp(64px,8vw,130px)/.8 Georgia,serif;letter-spacing:-.085em;margin:62px 0 34px;max-width:8ch}.brand span{display:block;color:var(--copper);font-style:italic}.subtitle{font:italic 24px/1.3 Georgia,serif;max-width:19ch}.stripes{display:flex;gap:7px;align-items:end;height:68px;margin:26px 0 16px}.stripes i{display:block;width:6px;background:var(--copper);height:var(--h);transform:skew(-12deg)}.stripes i:nth-child(3n){background:#79927a}.mast-foot{position:relative;display:grid;gap:14px}.mast-foot p{font-size:13px;color:#d4c3ae}.mast-foot a{display:inline-flex;align-items:center;min-height:44px;width:fit-content;color:var(--copper);text-underline-offset:5px}.menu{padding:clamp(26px,5vw,76px);min-width:0}.demo{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:20px}.menu-title{font:normal clamp(38px,5vw,78px)/1.02 Georgia,serif;letter-spacing:-.055em}.intro{color:var(--muted);margin:12px 0 24px}.tabs{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 12px}.tabs a{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;border:1px solid #9a8b76;text-decoration:none;font-size:14px;font-weight:650}.tabs a:first-child{background:var(--green);color:white;border-color:var(--green)}.section{padding:36px 0 0}.section h2{font:italic 32px/1.2 Georgia,serif;color:var(--green);margin-bottom:10px}.item{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px 16px;padding:16px 0;border-bottom:1px solid var(--line)}.item h3{font:bold 23px/1.2 Georgia,serif;letter-spacing:-.025em}.item .price{font-weight:700;font-variant-numeric:tabular-nums;align-self:start}.item p{color:var(--muted);font-size:14px;max-width:54ch;grid-column:1/-1}.footer{margin-top:42px;border-top:2px solid var(--green);padding-top:18px;color:var(--muted);font-size:13px}.footer a{color:var(--green);font-weight:700;display:inline-flex;align-items:center;min-height:44px}.mobile-location{display:none}
+@media(max-width:760px){.wrapper{display:block}.mast{height:auto;position:relative;padding:26px 26px 30px}.mast:before{inset:9px}.brand{font-size:clamp(50px,13vw,80px);margin:20px 0 8px;max-width:none;line-height:.95}.brand span{display:inline}.subtitle{font-size:19px;max-width:none}.stripes,.mast-foot{display:none}.menu{padding:24px 20px 35px}.menu-title{font-size:42px}.demo{margin-bottom:10px}.intro{margin:8px 0 14px}.tabs{gap:6px}.tabs a{padding:9px 10px;font-size:13px}.section{padding-top:29px}.section h2{font-size:27px}.item h3{font-size:21px}.item{padding:14px 0}.mobile-location{display:block}.footer{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header class="mast">
+<div class="mast-inner">
+  <p class="place">Noia · Rúa Curro</p>
+  <div class="brand" aria-label="Jara Tusas">Jara<span>-Tusas</span></div>
+  <p class="subtitle">Tasca, cócteles y música en directo.</p>
+</div>
+<div class="mast-foot">
+  <div class="stripes" aria-hidden="true"><i style="--h:20px"></i><i style="--h:38px"></i><i style="--h:56px"></i><i style="--h:32px"></i><i style="--h:68px"></i><i style="--h:44px"></i><i style="--h:25px"></i><i style="--h:54px"></i><i style="--h:30px"></i></div>
+  <p>Rúa Curro, 8 · Noia</p>
+  <a href="https://www.instagram.com/jaratusas_/">Instagram del bar ↗</a>
+</div>
+</header>
+<main class="menu">
+<p class="demo">Prototipo · Carta de ejemplo, no precios reales</p>
+<h1 class="menu-title">Carta de cócteles</h1>
+<p class="intro">Elige tu copa.</p>
+<nav class="tabs" aria-label="Secciones de la carta"><a href="#clasicos">Clásicos</a><a href="#autor">De autor</a><a href="#sin-alcohol">Sin alcohol</a></nav>
+<section class="section" id="clasicos"><h2>Los clásicos</h2>
+<article class="item"><h3>Negroni</h3><span class="price">8,00 €</span><p>Ginebra, vermut rojo y Campari.</p></article>
+<article class="item"><h3>Margarita</h3><span class="price">7,50 €</span><p>Tequila, triple seco y lima.</p></article>
+<article class="item"><h3>Espresso Martini</h3><span class="price">8,50 €</span><p>Vodka, licor de café y espresso.</p></article>
+<article class="item"><h3>Moscow Mule</h3><span class="price">7,50 €</span><p>Vodka, ginger beer y lima.</p></article>
+</section>
+<section class="section" id="autor"><h2>De autor</h2>
+<article class="item"><h3>Cóctel de la casa</h3><span class="price">9,00 €</span><p>Ejemplo de espacio para una creación propia del bar.</p></article>
+</section>
+<section class="section" id="sin-alcohol"><h2>Sin alcohol</h2>
+<article class="item"><h3>Virgin Mojito</h3><span class="price">5,50 €</span><p>Lima, hierbabuena, azúcar y soda.</p></article>
+</section>
+<footer class="footer"><p>Propuesta visual. Los cócteles, ingredientes y precios son datos de demostración.</p><p class="mobile-location">Rúa Curro, 8 · Noia</p><a href="https://www.instagram.com/jaratusas_/">Jara-Tusas en Instagram ↗</a></footer>
+</main>
+</div>
+</body>
+</html>

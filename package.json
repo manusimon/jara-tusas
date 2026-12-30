@@ -1,0 +1,32 @@
+{
+  "name": "jara-tusas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test",
+    "deploy": "wrangler deploy",
+    "qr": "node scripts/generate-qr.mjs"
+  },
+  "dependencies": {
+    "@lucide/astro": "1.93.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "wrangler": "4.174.0"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  }
+}
