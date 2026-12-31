@@ -26,6 +26,7 @@ Aplicables a proyectos web profesionales para pequeñas empresas derivados de We
 
 ## Diseño y contenido
 
+- Evita emojis como iconos de interfaz, enlaces o elementos decorativos. Utiliza iconos vectoriales o CSS con el color, trazo y proporciones del diseño de cada proyecto.
 - Construye la dirección visual de cada cliente: paleta, tipografía, geometría, imágenes, jerarquía, densidad y movimiento según su identidad, sector, audiencia y objetivo. Los valores y la página de ejemplo de esta plantilla se sustituyen durante el diseño.
 - Prioriza contenido auténtico, legible y acciones claras. Confirma los datos del negocio, testimonios, precios, derechos de imágenes, traducciones y textos legales antes del lanzamiento. Si algo falta, registra el pendiente.
 - Usa variables semánticas de `@theme` y estilos locales cuando aporten claridad. Comprueba el diseño de 320 px a escritorio amplio, teclado, foco, contraste y preferencias de movimiento.

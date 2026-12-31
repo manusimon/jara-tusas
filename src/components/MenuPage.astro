@@ -70,7 +70,12 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
       <footer class="menu-footer">
         <p>{gl ? "Para información sobre alérxenos, consulta co persoal." : "Para información sobre alérgenos, consulta al personal."}</p>
         <p>Rúa Curro, 8 · Noia</p>
-        <a href="https://www.instagram.com/jaratusas_/">Instagram ↗</a>
+        <a href="https://www.instagram.com/jaratusas_/">
+          <span>Instagram</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/>
+          </svg>
+        </a>
       </footer>
     </div>
   </div>
@@ -146,7 +151,7 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
   .empty{color:var(--color-muted)}
   .menu-footer{text-align:center;margin-top:30px;border-top:3px double #956d4a;padding-top:20px;color:#533c2d;font:16px/1.5 Georgia,serif}
   .menu-footer p:first-child{font-style:italic;margin-bottom:12px}
-  .menu-footer a{color:var(--wine);font-weight:bold;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+  .menu-footer a{color:var(--wine);font-weight:bold;display:inline-flex;align-items:center;gap:5px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
   @media(max-width:760px){
     .menu-layout{display:block;padding:10px}
     .mast{position:relative;top:0;padding:2px 0 0;margin:0 auto 20px;max-width:430px}
