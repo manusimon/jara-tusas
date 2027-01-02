@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Jara-Tusas",
-  description: "Carta de cócteles del Jara-Tusas, en Noia.",
+  description: "Carta de bebidas del Jara-Tusas, en Noia.",
   language: "es",
   indexablePaths: ["/", "/gl/"],
 };

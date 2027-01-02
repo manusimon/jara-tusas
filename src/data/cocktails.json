@@ -1,8 +1,8 @@
 {
   "categories": [
     {
-      "titleEs": "Clásicos",
-      "titleGl": "Clásicos",
+      "titleEs": "Cócteles",
+      "titleGl": "Cócteles",
       "cocktails": [
         {
           "name": "Negroni",
@@ -31,13 +31,7 @@
           "ingredientsEs": "Vodka, ginger beer y lima.",
           "ingredientsGl": "Vodka, ginger beer e lima.",
           "available": true
-        }
-      ]
-    },
-    {
-      "titleEs": "De autor",
-      "titleGl": "De autor",
-      "cocktails": [
+        },
         {
           "name": "Cóctel de la casa",
           "nameGl": "Cóctel da casa",
@@ -45,13 +39,7 @@
           "ingredientsEs": "Ejemplo de espacio para una creación propia del bar.",
           "ingredientsGl": "Exemplo de espazo para unha creación propia do bar.",
           "available": true
-        }
-      ]
-    },
-    {
-      "titleEs": "Sin alcohol",
-      "titleGl": "Sen alcohol",
-      "cocktails": [
+        },
         {
           "name": "Virgin Mojito",
           "price": 5.5,
@@ -60,6 +48,16 @@
           "available": true
         }
       ]
+    },
+    {
+      "titleEs": "Ginebras",
+      "titleGl": "Xenebras",
+      "cocktails": []
+    },
+    {
+      "titleEs": "Rones",
+      "titleGl": "Rons",
+      "cocktails": []
     }
   ]
 }

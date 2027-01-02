@@ -1,6 +1,6 @@
 content:
   - name: cocktail_menu
-    label: Carta de cócteles
+    label: Carta de bebidas
     type: file
     path: src/data/cocktails.json
     format: json
@@ -19,12 +19,12 @@ content:
             type: string
             required: true
           - name: cocktails
-            label: Cócteles
+            label: Productos
             type: object
             list: true
             fields:
               - name: name
-                label: Nombre del cóctel
+                label: Nombre del producto
                 type: string
                 required: true
               - name: nameGl
@@ -37,13 +37,11 @@ content:
                 options:
                   min: 0
               - name: ingredientsEs
-                label: Ingredientes (castellano)
+                label: Descripción o ingredientes (castellano, opcional)
                 type: text
-                required: true
               - name: ingredientsGl
-                label: Ingredientes (galego)
+                label: Descrición ou ingredientes (galego, opcional)
                 type: text
-                required: true
               - name: allergensEs
                 label: Alérgenos (castellano)
                 type: string

@@ -14,7 +14,7 @@
 }
 @layer base {
   body { @apply min-h-screen bg-surface font-sans text-ink; }
-  body:has(.menu-layout) { background: #59351e; }
+  body:has(.menu-layout) { background: #604b3d; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 }
 @layer components {

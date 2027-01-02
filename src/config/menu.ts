@@ -2,12 +2,12 @@ import data from "../data/cocktails.json";
 
 export type Language = "es" | "gl";
 
-type Cocktail = {
+type Product = {
   name: string;
   nameGl?: string;
   price: number;
-  ingredientsEs: string;
-  ingredientsGl: string;
+  ingredientsEs?: string;
+  ingredientsGl?: string;
   allergensEs?: string;
   allergensGl?: string;
   available: boolean;
@@ -16,7 +16,8 @@ type Cocktail = {
 type Category = {
   titleEs: string;
   titleGl: string;
-  cocktails: Cocktail[];
+  // Keep the existing CMS key to preserve compatibility with saved menu data.
+  cocktails: Product[];
 };
 
 const categories: Category[] = data.categories;
@@ -26,10 +27,10 @@ for (const category of categories) {
     throw new Error("Cada categoría debe tener título en castellano y gallego.");
   }
   for (const drink of category.cocktails) {
-    if (!drink.name.trim() || !drink.ingredientsEs.trim() || !drink.ingredientsGl.trim() ||
+    if (!drink.name.trim() ||
         !Number.isFinite(drink.price) || drink.price < 0 ||
         typeof drink.available !== "boolean") {
-      throw new Error("Cóctel incompleto: " + drink.name);
+      throw new Error("Producto incompleto: " + drink.name);
     }
     if (Boolean(drink.allergensEs?.trim()) !== Boolean(drink.allergensGl?.trim())) {
       throw new Error("Los alérgenos deben estar traducidos en ambos idiomas: " + drink.name);
@@ -47,7 +48,7 @@ export function getMenu(lang: Language) {
       price: new Intl.NumberFormat(lang === "gl" ? "gl-ES" : "es-ES", {
         style: "currency", currency: "EUR"
       }).format(drink.price),
-      ingredients: lang === "gl" ? drink.ingredientsGl : drink.ingredientsEs,
+      description: (lang === "gl" ? drink.ingredientsGl : drink.ingredientsEs)?.trim(),
       allergens: lang === "gl" ? drink.allergensGl : drink.allergensEs,
     })),
   })).filter(category => category.drinks.length > 0);

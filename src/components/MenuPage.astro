@@ -1,10 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import IronBracket from "./IronBracket.astro";
-const showBracket = false;
 import ClubSign from "./ClubSign.astro";
 import Triskel from "./Triskel.astro";
-import woodPhoto from "../assets/jara-wood-photo.webp";
+import wallPhoto from "../assets/jara-pedra-friso.webp";
 import { Image } from "astro:assets";
 import interior from "../assets/jara-interior.jpg";
 import sign from "../assets/jara-rotulo.jpg";
@@ -15,15 +13,14 @@ interface Props { lang: Language }
 const { lang } = Astro.props;
 const gl = lang === "gl";
 const menu = getMenu(lang);
-const title = gl ? "Carta de cócteles" : "Carta de cócteles";
-const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia." : "Consulta la carta de cócteles del Jara-Tusas, en Noia.";
+const title = "Carta";
+const description = gl ? "Consulta a carta de bebidas do Jara-Tusas, en Noia." : "Consulta la carta de bebidas del Jara-Tusas, en Noia.";
 ---
 <BaseLayout lang={lang} title={title + " | Jara-Tusas"} description={description} path={gl ? "/gl/" : "/"} bilingual>
   <div class="menu-layout">
-    <Image src={interior} alt="" class="tavern-backdrop" widths={[768,1000]} sizes="100vw" format="webp" quality={72} loading="eager" />
+    <Image src={wallPhoto} alt="" class="tavern-backdrop" widths={[768,1000,1536]} sizes="100vw" format="webp" quality={80} loading="eager" />
     <header class="mast">
-      <div class="mast-inner" style={`--wood-photo:url("${woodPhoto.src}")`}>
-        {showBracket && <div class="bracket"><IronBracket /></div>}
+      <div class="mast-inner">
         <div class="brand-sign">
           <img src={whiteLogo.src} width={whiteLogo.width} height={whiteLogo.height} alt="Jara-Tusas" />
           <div class="sign-mark"><Triskel /></div>
@@ -43,7 +40,7 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
         <a href="/gl/" lang="gl" hreflang="gl" aria-current={gl ? "page" : undefined}>Galego</a>
       </nav>
       </div>
-      {!menuApproved && <p class="demo">{gl ? "Demostración · Cócteles e prezos de exemplo" : "Demostración · Cócteles y precios de ejemplo"}</p>}
+      {!menuApproved && <p class="demo">{gl ? "Demostración · Produtos e prezos de exemplo" : "Demostración · Productos y precios de ejemplo"}</p>}
       <h1 class="menu-title">{title}</h1>
       {menu.length ? (
         <>
@@ -58,7 +55,7 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
                   <li class="item">
                     <h3><span>{drink.name}</span></h3>
                     <span class="price">{drink.price}</span>
-                    <p>{drink.ingredients}</p>
+                    {drink.description && <p>{drink.description}</p>}
                     {drink.allergens && <p class="allergens">{gl ? "Alérxenos:" : "Alérgenos:"} {drink.allergens}</p>}
                   </li>
                 ))}
@@ -82,33 +79,42 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
 </BaseLayout>
 <style>
   .menu-layout{--gutter:clamp(16px,3vw,42px);max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);min-height:100vh;position:relative;isolation:isolate;gap:clamp(18px,3vw,48px);padding:var(--gutter)}
-  :global(.tavern-backdrop){position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.27) saturate(.65);z-index:-1;pointer-events:none}
+  :global(.tavern-backdrop){
+    position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+    filter:brightness(.91) saturate(.82);z-index:-3;pointer-events:none
+  }
+  .menu-layout:before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+    background:
+      radial-gradient(ellipse at 5% 13%,#d8294da6 0%,#ac254c5c 21%,transparent 49%),
+      radial-gradient(ellipse at 19% 73%,#159967a1 0%,#26895d66 24%,transparent 53%),
+      radial-gradient(ellipse at 100% 16%,#d8294d85 0%,#ac254c42 18%,transparent 42%),
+      radial-gradient(ellipse at 100% 78%,#15996791 0%,#26895d50 20%,transparent 45%),
+      linear-gradient(110deg,#100c0c0d 0%,#1713130d 40%,#0d0e0e40 100%);
+  }
   @font-face{font-family:Curro;src:url('/fonts/curro-rotulo.ttf?v=2') format('truetype');font-display:swap}
-  .mast{position:sticky;top:var(--gutter);align-self:start;isolation:isolate;padding:4% 1% 0;container-type:inline-size}
-  .mast-inner{position:relative;width:94%;margin:0 auto;transform:rotate(-2deg);z-index:2}
-  .mast-inner:has(.bracket){margin-top:16%}
-  .bracket{position:absolute;width:110%;left:-5%;bottom:98%;filter:drop-shadow(1px 3px 2px #080604bb)}
-  .bracket :global(svg){display:block;width:100%}
-  .brand-sign{position:relative;padding:4% 8% 4.5%;border-radius:13% 12% 11% 14% / 46% 43% 42% 48%;background:linear-gradient(170deg,#24181ad9,#170f13bf),var(--wood-photo) 50% 65%/cover;box-shadow:inset 0 1px 2px #dcc2a26e,inset 0 -3px 5px #0f090b88,-3px 3px #241b19,-5px 6px #151212,0 13px 15px #100905aa}
-  .brand-sign:after{content:"";position:absolute;inset:2.4% 1.2%;border-radius:inherit;border:1px solid #a48a6f42;pointer-events:none}
-  .brand-sign img{width:100%;height:auto;display:block;filter:drop-shadow(0 1px 1px #110c09aa)}
-  .brand-sign .sign-mark{width:29%;margin:-8.5% auto -3.4%;position:relative;transform:rotate(2deg);filter:drop-shadow(0 1px 1px #110c09aa)}
-  .local-photos{position:relative;margin:9% auto 0;aspect-ratio:1.28}
-  :global(.local-photos img){position:absolute;object-fit:cover;background:#e6d7bd;padding:1.7% 1.7% 5%;box-shadow:0 8px 17px #100b08aa}
-  :global(.interior-photo){width:84%;height:78%;left:0;top:1%;transform:rotate(-5deg)}
-  :global(.sign-photo){width:39%;height:78%;right:0;top:18%;transform:rotate(8deg)}
-  .local-photos:before,.local-photos:after{content:"";position:absolute;z-index:1;background:#d9bd86ac;box-shadow:0 1px 2px #24140044;height:8%;width:26%;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 66%,100% 100%,0 100%,2% 73%,0 45%,2% 20%)}
-  .local-photos:before{left:19%;top:-1%;transform:rotate(-11deg)}
-  .local-photos:after{right:1%;top:16%;transform:rotate(26deg)}
-  .club{display:block;width:49%;margin:-29% 0 0 8%;position:relative;transform:rotate(-3deg);filter:drop-shadow(0 5px 7px #060e0dbb) drop-shadow(0 0 10px #75efc73b)}
-  .club:hover,.club:focus-visible{filter:drop-shadow(0 5px 7px #060e0dbb) drop-shadow(0 0 14px #80fadd99) brightness(1.15)}
+  .mast{position:sticky;top:var(--gutter);align-self:start;isolation:isolate;padding:1% 1% 0;container-type:inline-size}
+  .mast-inner{position:relative;width:94%;margin:0 auto;z-index:2}
+  .brand-sign{position:relative;padding:4% 10% 0}
+  .brand-sign img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px #100c0be0) drop-shadow(0 3px 12px #100c0b80)}
+  .brand-sign .sign-mark{width:29%;margin:-8.5% auto -3%;position:relative;filter:drop-shadow(0 2px 3px #100c0bc0)}
+  .local-photos{position:relative;margin:7% auto 0;aspect-ratio:1.55;isolation:isolate}
+  :global(.local-photos img){position:absolute;object-fit:cover;background:transparent;border:1px solid #a68b7280;border-radius:3px;box-shadow:0 6px 14px #110c0a66}
+  :global(.interior-photo){width:89%;height:92%;left:0;top:0;object-position:center 55%;filter:brightness(.88) saturate(.9)}
+  :global(.sign-photo){width:34%;height:83%;right:0;top:15%;object-position:center 44%}
+  .local-photos:before{content:"";position:absolute;z-index:1;pointer-events:none;inset:1px 12% 8% 1px;border-radius:3px;
+    background:radial-gradient(ellipse at 4% 4%,#e42b4a75,transparent 55%),radial-gradient(ellipse at 89% 92%,#26b47e79,transparent 53%);
+    mix-blend-mode:screen
+  }
+  .club{display:block;width:46%;margin:-22% 0 0 9%;position:relative;z-index:2;filter:drop-shadow(0 7px 8px #060e0dbb) drop-shadow(0 0 13px #67e5c148)}
+  .club:hover,.club:focus-visible{filter:drop-shadow(0 7px 8px #060e0dbb) drop-shadow(0 0 18px #80fadd99) brightness(1.15)}
   .club:is(:hover,:focus-visible) :global(svg > g){filter:drop-shadow(0 0 2.6px #71e6e8cc)!important}
   @media(prefers-reduced-motion:no-preference){
     .club,.club :global(svg > g){transition:filter .22s ease-out}
   }
   .club :global(svg){display:block;width:100%}
   @media(min-width:761px){
-    .mast{justify-self:center;width:100%;max-width:calc((100svh - var(--gutter) - 36px) * .65)}
+    .mast{justify-self:center;width:100%;max-width:calc((100svh - var(--gutter) - 36px) * .75)}
   }
   .menu{
     --paper:#edddbf;
@@ -133,8 +139,8 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
   .language a[aria-current="page"]{font-weight:bold}
   .demo{font:italic 15px/1.35 Georgia,serif;color:#664535;text-align:center;margin:0 0 8px}
   .menu-title{font:normal clamp(33px,4.7vw,72px)/1.14 Curro,Georgia,serif;letter-spacing:.01em;text-align:center;margin-bottom:18px}
-  .tabs{position:sticky;top:0;z-index:2;justify-content:center;flex-wrap:wrap;background:var(--grain),var(--paper);background-blend-mode:multiply;border-block:1px solid #916b49}
-  .tabs a{min-height:46px;padding:0 clamp(12px,2vw,30px);font:bold clamp(15px,1.35vw,19px) Georgia,serif;color:#543329}
+  .tabs{position:sticky;top:0;z-index:2;justify-content:safe center;overflow-x:auto;scrollbar-width:thin;background:var(--grain),var(--paper);background-blend-mode:multiply;border-block:1px solid #916b49}
+  .tabs a{flex:0 0 auto;min-height:46px;padding:0 clamp(12px,2vw,30px);font:bold clamp(15px,1.35vw,19px) Georgia,serif;color:#543329}
   .tabs a+a{position:relative}
   .tabs a+a:before{content:"";position:absolute;left:-2px;width:5px;height:5px;background:#98643c;transform:rotate(45deg)}
   .section{padding-top:30px;scroll-margin-top:106px}
@@ -154,13 +160,15 @@ const description = gl ? "Consulta a carta de cócteles do Jara-Tusas, en Noia."
   .menu-footer a{color:var(--wine);font-weight:bold;display:inline-flex;align-items:center;gap:5px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
   @media(max-width:760px){
     .menu-layout{display:block;padding:10px}
+    :global(.tavern-backdrop){top:-48%;height:148%;object-position:center bottom}
+    .menu-layout:before{background:radial-gradient(ellipse at 4% 7%,#d8294d9e 0%,#ac254c42 20%,transparent 44%),radial-gradient(ellipse at 84% 31%,#159967a6 0%,#26895d55 22%,transparent 46%)}
     .mast{position:relative;top:0;padding:2px 0 0;margin:0 auto 20px;max-width:430px}
-    .mast-inner{width:76%;margin-top:2%}
-    .local-photos{width:100%;aspect-ratio:2.55;margin-top:3%}
-    :global(.interior-photo){width:54%;height:93%;left:2%;padding:1% 1% 3%}
-    :global(.sign-photo){width:29%;height:94%;top:3%;right:2%;padding:1% 1% 3%}
-    .local-photos:before{left:8%;top:0}.local-photos:after{top:3%;width:17%}
-    .club{position:absolute;width:35%;left:42%;bottom:0;margin:0;transform:rotate(2deg)}
+    .mast-inner{width:88%;margin-top:2%}
+    .local-photos{width:100%;aspect-ratio:2.55;margin-top:4%}
+    :global(.interior-photo){width:67%;height:94%;left:2%}
+    :global(.sign-photo){width:29%;height:94%;top:3%;right:2%}
+    .local-photos:before{inset:1px 33% 7% 3%}
+    .club{position:absolute;width:34%;left:43%;bottom:-1%;margin:0}
     .menu{padding:15px clamp(15px,4.6vw,30px) 14px;margin-top:32px}
     .menu:before{height:21px;top:-9px;left:33%;width:34%}
     .topline{margin-bottom:0}.seal{width:34px}

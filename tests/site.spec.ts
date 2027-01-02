@@ -58,9 +58,9 @@ test("navegación básica sin JavaScript", async ({ browser, baseURL }) => {
 test("metadatos, indexación y sitemap coherentes", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(page).toHaveTitle("Carta de cócteles | Jara-Tusas");
+  await expect(page).toHaveTitle("Carta | Jara-Tusas");
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", "");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Carta de cócteles | Jara-Tusas");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Carta | Jara-Tusas");
 
   if (siteUrl) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL("/", siteUrl).href);
@@ -99,12 +99,16 @@ test("página no encontrada con enlace al inicio", async ({ page }) => {
 test("cambio de idioma y precio compartido", async ({ page }) => {
   await page.goto("/");
   const firstDrink = data.categories.flatMap(category => category.cocktails).find(drink => drink.available);
-  test.skip(!firstDrink, "No hay cócteles disponibles.");
+  test.skip(!firstDrink, "No hay productos disponibles.");
   const firstPrice = await page.locator(".price").first().textContent();
   await page.getByRole("link", { name: "Galego" }).click();
   await expect(page).toHaveURL("/gl/");
   await expect(page.locator("html")).toHaveAttribute("lang", "gl");
-  await expect(page.locator(".item p").first()).toHaveText(firstDrink!.ingredientsGl);
+  if ("ingredientsGl" in firstDrink! && firstDrink!.ingredientsGl) {
+    await expect(page.locator(".item").first().locator("p").first()).toHaveText(firstDrink!.ingredientsGl);
+  } else {
+    await expect(page.locator(".item").first().locator("p:not(.allergens)")).toHaveCount(0);
+  }
   expect((await page.locator(".price").first().textContent())?.replace(/\s/g,"")).toEqual(firstPrice?.replace(/\s/g,""));
   await page.getByRole("link", { name: "Castellano" }).click();
   await expect(page).toHaveURL("/");
@@ -138,4 +142,13 @@ test("la fuente de los encabezados cubre nuevas categorias", async ({ page }) =>
     expect(fonts[0]?.familyName, title).toBe("Curro Rotulo");
   }
   await session.detach();
+});
+
+test("muestra productos disponibles y omite las categorias vacias", async ({ page }) => {
+  for (const [path, lang] of [["/", "es"], ["/gl/", "gl"]] as const) {
+    await page.goto(path);
+    const populated = data.categories.filter(category => category.cocktails.some(product => product.available));
+    await expect(page.locator(".section h2")).toHaveText(populated.map(category => lang === "gl" ? category.titleGl : category.titleEs));
+    await expect(page.locator(".item")).toHaveCount(populated.reduce((count, category) => count + category.cocktails.filter(product => product.available).length, 0));
+  }
 });

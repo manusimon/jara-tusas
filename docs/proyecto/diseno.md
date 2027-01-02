@@ -84,3 +84,19 @@ La versión actual utiliza el triskel dibujado en Triskel.astro con tres volutas
 La carta usa papel con grano, cinta como la de las fotos, triskel en tinta y secciones centradas en Curro. Los precios se conectan mediante puntos al nombre. Las categorías quedan visibles al desplazar la página.
 
 Curro Rótulo cubre ahora el alfabeto completo, mayúsculas, minúsculas, acentos de castellano y gallego, cifras y signos habituales. Los títulos nuevos del CMS no dependen de las letras presentes en la carta inicial. Se mantienen los glifos originales y se prueba la fuente real utilizada por Chromium.
+
+## Revisión tras la reunión con el titular
+
+Se mantiene el papel, la tipografía y la composición de la carta. El ambiente exterior pasa a una madera fotográfica oscura con luz ambiental roja y verde localizada, rótulo blanco y triskel sobre madera con un borde sencillo, fotografías en marcos oscuros y el neón Jazz Club. Se eliminan las cintas y las inclinaciones del montaje fotográfico. La luz de color se representa mediante CSS, no como una fotografía nueva del local. La carta pasa a incluir todas las bebidas; la navegación de categorías admite desplazamiento horizontal cuando no caben.
+
+Refinamiento posterior: logotipo y triskel directamente sobre la textura general, sin tablón ni marco propios. Se aclara la fotografía de madera existente y se intensifican los reflejos rojos y verdes independientes. Se conserva el diseño de la carta.
+
+El fondo se sustituye por src/assets/jara-friso-abeto.webp, textura nueva generada a partir de una descripción de friso de abeto barnizado con tablas verticales, juntas y nudos. No utiliza los píxeles de la referencia aportada ni se presenta como fotografía del Jara-Tusas. Se ajusta su luminosidad mediante CSS para conservar la lectura del logo y los reflejos de color.
+
+Se ajusta el fondo con src/assets/jara-pedra-friso.webp, una textura independiente generada de granito gallego en el tramo superior y friso de abeto con pátina y barniz cálido en el inferior. Se mantienen los reflejos rojos y verdes y el diseño de la carta. No se presenta la textura como una foto del interior del local.
+
+Tras contrastar la fotografía del interior publicada en el perfil [Job Today](https://jobtoday.com/es/company/bar-jara-tusas-e2z24D) con la descripción de Simón, se corrige la textura superior: mampostería de granito irregular, piedras redondeadas de tamaños distintos, piezas pequeñas de relleno y juntas claras, sin hiladas rectangulares. Se mantiene la madera de la parte inferior y se recrea el material mediante una edición generativa de la textura propia.
+
+Se afinan los bordes de las fotografías a un píxel de tono madera translúcido y se suavizan las sombras para integrarlas con el muro.
+
+Se oscurece ligeramente el granito y se añade una pátina suave al friso en la misma textura, manteniendo su geometría, color cálido y distribución.
